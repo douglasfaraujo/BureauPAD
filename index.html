@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Bureau PAD - Assinaturas de e-mail</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Assinaturas Bureau PAD</title>
+
+  <style>
+    :root{
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --border:#e5e7eb;
+      --muted:#6b7280;
+      --text:#111827;
+      --green:#22c55e;
+      --green-dark:#16a34a;
+      --gray-btn:#e5e7eb;
+    }
+
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color:var(--text);
+      padding: 32px 20px;
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin:0 auto;
+    }
+
+    h1{
+      font-size:20px;
+      margin:0 0 6px 0;
+    }
+
+    p{
+      margin:0 0 20px 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .grid{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .card{
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:16px;
+    }
+
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:12px;
+      flex-wrap:wrap;
+    }
+
+    .who{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+
+    .who .name{
+      font-weight:700;
+      font-size:15px;
+    }
+
+    .who .meta{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .actions{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    button{
+      border:1px solid var(--border);
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+      font-size:13px;
+      background:#fff;
+    }
+
+    .copy{
+      background: var(--green);
+      color:#052e16;
+      border-color: var(--green-dark);
+    }
+
+    .copy:hover{
+      background: var(--green-dark);
+      color:#fff;
+    }
+
+    .select{
+      background:#fff;
+    }
+
+    .toast{
+      display:none;
+      margin-top:10px;
+      padding:10px 14px;
+      border-radius:10px;
+      background:#ecfdf5;
+      border:1px solid #bbf7d0;
+      color:#065f46;
+      font-size:13px;
+    }
+
+    /* BOX DA ASSINATURA */
+    .sigbox{
+      background:#ffffff;
+      border:1px dashed var(--border);
+      border-radius:12px;
+      padding:14px;
+      overflow:auto;
+    }
+
+    .help{
+      margin-top:24px;
+      padding:14px 16px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:#ffffff;
+      color:var(--muted);
+      font-size:14px;
+      line-height:20px;
+    }
+
+    code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background:#f1f5f9;
+      padding:2px 6px;
+      border-radius:6px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>Assinaturas de E-mail — Bureau PAD</h1>
+    <p>
+      Clique em <b>Copiar assinatura</b>. Depois cole no Gmail em
+      <i>Configurações → Assinatura</i>.
+    </p>
+
+    <div class="grid" id="list"></div>
+
+    <div class="help">
+      <b>Dicas importantes:</b><br>
+      • Use preferencialmente <b>Chrome ou Edge</b> no desktop.<br>
+      • Se o Gmail não aceitar de primeira, cole em um <b>rascunho de e-mail</b>, depois copie e cole na assinatura.<br>
+      • Caso a cópia automática falhe, use <b>Selecionar</b> e copie manualmente.
+    </div>
+  </div>
+
+  <script>
+    const LOGO_URL = "https://www.dropbox.com/scl/fi/dftk2efxrl1hx8tldzjf4/Bureau-pad-logo-email.png?rlkey=tihba60ihdldowb71jqgk7wp2&st=2k8lm4y5&raw=1";
+    const ADDRESS_HTML = 'Av. Engenheiro Roberto Freire, 1.962 - Sala 07 Loja 24</br>Capim Macio, Natal/RN - CEP: 59082-095';
+    const NOTE_TEXT = "Obrigado por considerar o impacto ambiental antes de imprimir este e-mail.";
+
+    const people = [
+      { name:"Gustavo Carlan", title:"Gestor de Desenvolvimento e Fundiário", email:"gustavo.carlan@bureaupad.com.br", phone:"+55 (84) 99982-5571", tel:"+5584999825571" },
+      { name:"Aldo Silva", title:"Gestão de Operações", email:"aldo.silva@bureaupad.com.br", phone:"+55 (84) 98103-3070", tel:"+5584981033070" },
+      { name:"João Vicente", title:"Analista Técnico", email:"joao.vicente@bureaupad.com.br", phone:"+55 (84) 99154-7807", tel:"+5584991547807" },
+      { name:"Henrique Lucchese", title:"Analista Técnico", email:"henrique.lucchese@bureaupad.com.br", phone:"+55 (84) 98159-1991", tel:"+5584981591991" },
+      { name:"Eduardo Dantas", title:"Analista Técnico", email:"eduardo.dantas@bureaupad.com.br", phone:"+55 (84) 99608-8648", tel:"+5584996088648" },
+      { name:"Bureau PAD", title:"Planejamento, Análises e Desenvolvimento", email:"contato@bureaupad.com.br", phone:"+55 (84) 99982-5571", tel:"+5584999825571" }
+    ];
+
+    function signatureHTML(p){
+      return `
+<table cellpadding="0" cellspacing="0" border="0" style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 18px; color: #1f2937;">
+  <tr>
+    <td style="vertical-align: top; padding-right: 18px;">
+      <img src="${LOGO_URL}" alt="Bureau PAD" width="150" style="display:block; border:0;">
+    </td>
+    <td style="vertical-align: middle;">
+      <div style="font-size:14px;font-weight:700;color:#014F44;">${p.name}</div>
+      <div style="margin-top:2px;color:#111827;"><span style="font-weight:600;">${p.title}</span></div>
+      <div style="margin-top:10px;color:#374151;">
+        <div><span style="font-weight:600;">Endereço:</span> ${ADDRESS_HTML}</div>
+        <div style="margin-top:8px;"><span style="font-weight:600;">Cel:</span> <a href="tel:${p.tel}" style="color:#2563eb;text-decoration:none;">${p.phone}</a></div>
+        <div style="margin-top:2px;"><span style="font-weight:600;">E-mail:</span> <a href="mailto:${p.email}" style="color:#2563eb;text-decoration:none;">${p.email}</a></div>
+      </div>
+      <div style="margin-top:12px;border-top:1px solid #e5e7eb;padding-top:10px;font-size:12px;color:#6b7280;max-width:420px;">
+        ${NOTE_TEXT}
+      </div>
+    </td>
+  </tr>
+</table>`.trim();
+    }
+
+    function build(){
+      const list = document.getElementById("list");
+      people.forEach((p, i)=>{
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+          <div class="top">
+            <div class="who">
+              <div class="name">${p.name}</div>
+              <div class="meta">${p.email} · ${p.title}</div>
+            </div>
+            <div class="actions">
+              <button class="copy">Copiar assinatura</button>
+              <button class="select">Selecionar</button>
+            </div>
+          </div>
+          <div class="sigbox" id="sig-${i}">${signatureHTML(p)}</div>
+          <div class="toast" id="toast-${i}"></div>
+        `;
+
+        list.appendChild(card);
+
+        const sig = card.querySelector(".sigbox");
+        const toast = card.querySelector(".toast");
+
+        card.querySelector(".select").onclick = () => {
+          const r = document.createRange();
+          r.selectNodeContents(sig);
+          const s = window.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+          toast.textContent = "Assinatura selecionada. Copie (Ctrl/Cmd + C) e cole no Gmail.";
+          toast.style.display = "block";
+        };
+
+        card.querySelector(".copy").onclick = async () => {
+          try{
+            if(navigator.clipboard && window.ClipboardItem){
+              await navigator.clipboard.write([
+                new ClipboardItem({
+                  "text/html": new Blob([sig.innerHTML], {type:"text/html"}),
+                  "text/plain": new Blob([sig.innerText], {type:"text/plain"})
+                })
+              ]);
+              toast.textContent = "Assinatura copiada! Cole no Gmail.";
+            }else{
+              throw "fallback";
+            }
+          }catch{
+            const r = document.createRange();
+            r.selectNodeContents(sig);
+            const s = window.getSelection();
+            s.removeAllRanges();
+            s.addRange(r);
+            document.execCommand("copy");
+            s.removeAllRanges();
+            toast.textContent = "Assinatura copiada (modo compatibilidade).";
+          }
+          toast.style.display = "block";
+        };
+      });
+    }
+
+    build();
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
