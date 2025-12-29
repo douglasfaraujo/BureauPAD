@@ -1,15 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-
-  <head>
-    <meta charset="UTF-8">
-    <title>Bureau PAD - Assinaturas de e-mail</title>
-    
-
-  </head>
-    
-  <body>
-  <!doctype html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
@@ -25,7 +14,10 @@
       --text:#111827;
       --green:#22c55e;
       --green-dark:#16a34a;
-      --gray-btn:#e5e7eb;
+      --danger:#ef4444;
+      --danger-dark:#dc2626;
+      --focus:#2563eb;
+      --soft:#f1f5f9;
     }
 
     body{
@@ -36,20 +28,99 @@
       padding: 32px 20px;
     }
 
-    .wrap{
-      max-width: 980px;
-      margin:0 auto;
+    .wrap{ max-width: 980px; margin:0 auto; }
+    h1{ font-size:20px; margin:0 0 6px 0; }
+    p{ margin:0 0 20px 0; color:var(--muted); font-size:14px; line-height:20px; }
+
+    .panel{
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:16px;
+      margin-bottom:16px;
     }
 
-    h1{
-      font-size:20px;
-      margin:0 0 6px 0;
+    .panel h2{
+      font-size:15px;
+      margin:0 0 10px 0;
     }
 
-    p{
-      margin:0 0 20px 0;
+    .form{
+      display:grid;
+      grid-template-columns: 1.3fr 1.3fr 1fr 1.3fr;
+      gap:10px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    label{
+      font-size:12px;
       color:var(--muted);
+      font-weight:600;
+    }
+
+    input{
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:10px 12px;
       font-size:14px;
+      outline:none;
+      background:#fff;
+    }
+    input:focus{
+      border-color: rgba(37,99,235,.55);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+    }
+
+    .formActions{
+      display:flex;
+      gap:10px;
+      margin-top:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .btnRow{ display:flex; gap:8px; flex-wrap:wrap; }
+    button{
+      border:1px solid var(--border);
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+      font-size:13px;
+      background:#fff;
+    }
+
+    .primary{
+      background: var(--green);
+      color:#052e16;
+      border-color: var(--green-dark);
+    }
+    .primary:hover{ background: var(--green-dark); color:#fff; }
+
+    .ghost{
+      background:#fff;
+    }
+
+    .danger{
+      background:#fff;
+      color: var(--danger-dark);
+      border-color: rgba(239,68,68,.35);
+    }
+    .danger:hover{
+      background: rgba(239,68,68,.08);
+      border-color: rgba(239,68,68,.55);
+    }
+
+    .smallNote{
+      color: var(--muted);
+      font-size:12px;
+      line-height:18px;
     }
 
     .grid{
@@ -78,17 +149,11 @@
       display:flex;
       flex-direction:column;
       gap:2px;
+      min-width: 260px;
     }
 
-    .who .name{
-      font-weight:700;
-      font-size:15px;
-    }
-
-    .who .meta{
-      color:var(--muted);
-      font-size:13px;
-    }
+    .who .name{ font-weight:800; font-size:15px; }
+    .who .meta{ color:var(--muted); font-size:13px; }
 
     .actions{
       display:flex;
@@ -96,29 +161,20 @@
       flex-wrap:wrap;
     }
 
-    button{
-      border:1px solid var(--border);
-      padding:10px 14px;
-      border-radius:10px;
-      font-weight:600;
-      cursor:pointer;
-      font-size:13px;
-      background:#fff;
-    }
-
     .copy{
       background: var(--green);
       color:#052e16;
       border-color: var(--green-dark);
     }
+    .copy:hover{ background: var(--green-dark); color:#fff; }
 
-    .copy:hover{
-      background: var(--green-dark);
-      color:#fff;
-    }
-
-    .select{
-      background:#fff;
+    /* BOX DA ASSINATURA */
+    .sigbox{
+      background:#ffffff;
+      border:1px dashed var(--border);
+      border-radius:12px;
+      padding:14px;
+      overflow:auto;
     }
 
     .toast{
@@ -130,15 +186,6 @@
       border:1px solid #bbf7d0;
       color:#065f46;
       font-size:13px;
-    }
-
-    /* BOX DA ASSINATURA */
-    .sigbox{
-      background:#ffffff;
-      border:1px dashed var(--border);
-      border-radius:12px;
-      padding:14px;
-      overflow:auto;
     }
 
     .help{
@@ -154,9 +201,16 @@
 
     code{
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      background:#f1f5f9;
+      background: var(--soft);
       padding:2px 6px;
       border-radius:6px;
+    }
+
+    @media (max-width: 900px){
+      .form{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px){
+      .form{ grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -169,6 +223,46 @@
       <i>Configurações → Assinatura</i>.
     </p>
 
+    <!-- CRIAR NOVA ASSINATURA -->
+    <div class="panel">
+      <h2>➕ Criar nova assinatura</h2>
+
+      <div class="form">
+        <div class="field">
+          <label for="fName">Nome</label>
+          <input id="fName" type="text" placeholder="Ex.: Maria Silva" autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="fTitle">Cargo</label>
+          <input id="fTitle" type="text" placeholder="Ex.: Analista de Projetos" />
+        </div>
+
+        <div class="field">
+          <label for="fPhone">Telefone</label>
+          <input id="fPhone" type="tel" placeholder="Ex.: +55 (84) 9xxxx-xxxx" />
+        </div>
+
+        <div class="field">
+          <label for="fEmail">E-mail</label>
+          <input id="fEmail" type="email" placeholder="Ex.: maria.silva@bureaupad.com.br" autocomplete="email" />
+        </div>
+      </div>
+
+      <div class="formActions">
+        <div class="btnRow">
+          <button class="primary" id="addBtn" type="button">Adicionar assinatura</button>
+          <button class="ghost" id="clearBtn" type="button">Limpar campos</button>
+          <button class="danger" id="resetBtn" type="button">Restaurar lista padrão</button>
+        </div>
+
+        <div class="smallNote">
+          Dica: o sistema vai normalizar o <b>tel:</b> automaticamente (removendo espaços/parênteses/hífens).
+        </div>
+      </div>
+    </div>
+
+    <!-- LISTA -->
     <div class="grid" id="list"></div>
 
     <div class="help">
@@ -180,11 +274,12 @@
   </div>
 
   <script>
+    // ==== CONFIG BASE ====
     const LOGO_URL = "https://www.dropbox.com/scl/fi/dftk2efxrl1hx8tldzjf4/Bureau-pad-logo-email.png?rlkey=tihba60ihdldowb71jqgk7wp2&st=2k8lm4y5&raw=1";
     const ADDRESS_HTML = 'Av. Engenheiro Roberto Freire, 1.962 - Sala 07 Loja 24</br>Capim Macio, Natal/RN - CEP: 59082-095';
     const NOTE_TEXT = "Obrigado por considerar o impacto ambiental antes de imprimir este e-mail.";
 
-    const people = [
+    const defaultPeople = [
       { name:"Gustavo Carlan", title:"Gestor de Desenvolvimento e Fundiário", email:"gustavo.carlan@bureaupad.com.br", phone:"+55 (84) 99982-5571", tel:"+5584999825571" },
       { name:"Aldo Silva", title:"Gestão de Operações", email:"aldo.silva@bureaupad.com.br", phone:"+55 (84) 98103-3070", tel:"+5584981033070" },
       { name:"João Vicente", title:"Analista Técnico", email:"joao.vicente@bureaupad.com.br", phone:"+55 (84) 99154-7807", tel:"+5584991547807" },
@@ -193,7 +288,47 @@
       { name:"Bureau PAD", title:"Planejamento, Análises e Desenvolvimento", email:"contato@bureaupad.com.br", phone:"+55 (84) 99982-5571", tel:"+5584999825571" }
     ];
 
+    let people = [...defaultPeople];
+
+    // ==== HELPERS ====
+    function cleanDigits(value){
+      return (value || "").toString().replace(/\D/g, "");
+    }
+
+    // Converte telefone em formato tel:+55...
+    // Se já tiver +, preserva o código país digitado; se não tiver, tenta assumir BR (55)
+    function phoneToTel(phone){
+      const raw = (phone || "").trim();
+      if(!raw) return "";
+      const digits = cleanDigits(raw);
+
+      // Se o usuário digitou algo com +, tentamos usar somente dígitos e prefixar +
+      if(raw.includes("+")){
+        return "+" + digits;
+      }
+
+      // Se já veio com 55 no início, ok; se não, prefixa 55
+      if(digits.startsWith("55")) return "+" + digits;
+      return "+55" + digits;
+    }
+
+    function escapeHTML(str){
+      return (str || "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
     function signatureHTML(p){
+      // Sanitiza campos para evitar quebrar a página
+      const name = escapeHTML(p.name);
+      const title = escapeHTML(p.title);
+      const email = escapeHTML(p.email);
+      const phoneLabel = escapeHTML(p.phone);
+      const tel = escapeHTML(p.tel);
+
       return `
 <table cellpadding="0" cellspacing="0" border="0" style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 18px; color: #1f2937;">
   <tr>
@@ -201,12 +336,12 @@
       <img src="${LOGO_URL}" alt="Bureau PAD" width="150" style="display:block; border:0;">
     </td>
     <td style="vertical-align: middle;">
-      <div style="font-size:14px;font-weight:700;color:#014F44;">${p.name}</div>
-      <div style="margin-top:2px;color:#111827;"><span style="font-weight:600;">${p.title}</span></div>
+      <div style="font-size:14px;font-weight:700;color:#014F44;">${name}</div>
+      <div style="margin-top:2px;color:#111827;"><span style="font-weight:600;">${title}</span></div>
       <div style="margin-top:10px;color:#374151;">
         <div><span style="font-weight:600;">Endereço:</span> ${ADDRESS_HTML}</div>
-        <div style="margin-top:8px;"><span style="font-weight:600;">Cel:</span> <a href="tel:${p.tel}" style="color:#2563eb;text-decoration:none;">${p.phone}</a></div>
-        <div style="margin-top:2px;"><span style="font-weight:600;">E-mail:</span> <a href="mailto:${p.email}" style="color:#2563eb;text-decoration:none;">${p.email}</a></div>
+        <div style="margin-top:8px;"><span style="font-weight:600;">Cel:</span> <a href="tel:${tel}" style="color:#2563eb;text-decoration:none;">${phoneLabel}</a></div>
+        <div style="margin-top:2px;"><span style="font-weight:600;">E-mail:</span> <a href="mailto:${email}" style="color:#2563eb;text-decoration:none;">${email}</a></div>
       </div>
       <div style="margin-top:12px;border-top:1px solid #e5e7eb;padding-top:10px;font-size:12px;color:#6b7280;max-width:420px;">
         ${NOTE_TEXT}
@@ -216,21 +351,70 @@
 </table>`.trim();
     }
 
-    function build(){
+    function showToast(el, msg){
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(()=> el.style.display = "none", 3500);
+    }
+
+    async function copyRichHTML(sigEl, toastEl){
+      const html = sigEl.innerHTML;
+
+      // método moderno
+      try{
+        if(navigator.clipboard && window.ClipboardItem){
+          await navigator.clipboard.write([
+            new ClipboardItem({
+              "text/html": new Blob([html], {type:"text/html"}),
+              "text/plain": new Blob([sigEl.innerText], {type:"text/plain"})
+            })
+          ]);
+          showToast(toastEl, "Assinatura copiada! Cole no Gmail.");
+          return;
+        }
+      }catch(e){ /* fallback */ }
+
+      // fallback: selecionar e execCommand
+      try{
+        const r = document.createRange();
+        r.selectNodeContents(sigEl);
+        const s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        const ok = document.execCommand("copy");
+        s.removeAllRanges();
+        if(ok){
+          showToast(toastEl, "Assinatura copiada (modo compatibilidade).");
+          return;
+        }
+      }catch(e){}
+
+      // último fallback: selecionar manualmente
+      const r = document.createRange();
+      r.selectNodeContents(sigEl);
+      const s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      showToast(toastEl, "Não consegui copiar automaticamente. Assinatura selecionada — copie (Ctrl/Cmd + C).");
+    }
+
+    function render(){
       const list = document.getElementById("list");
+      list.innerHTML = "";
+
       people.forEach((p, i)=>{
         const card = document.createElement("div");
         card.className = "card";
-
         card.innerHTML = `
           <div class="top">
             <div class="who">
-              <div class="name">${p.name}</div>
-              <div class="meta">${p.email} · ${p.title}</div>
+              <div class="name">${escapeHTML(p.name)}</div>
+              <div class="meta">${escapeHTML(p.email)} · ${escapeHTML(p.title)}</div>
             </div>
             <div class="actions">
-              <button class="copy">Copiar assinatura</button>
-              <button class="select">Selecionar</button>
+              <button class="copy" type="button">Copiar assinatura</button>
+              <button class="ghost select" type="button">Selecionar</button>
             </div>
           </div>
           <div class="sigbox" id="sig-${i}">${signatureHTML(p)}</div>
@@ -239,52 +423,81 @@
 
         list.appendChild(card);
 
-        const sig = card.querySelector(".sigbox");
-        const toast = card.querySelector(".toast");
+        const sigEl = card.querySelector(".sigbox");
+        const toastEl = card.querySelector(".toast");
 
-        card.querySelector(".select").onclick = () => {
+        card.querySelector(".select").onclick = ()=>{
           const r = document.createRange();
-          r.selectNodeContents(sig);
+          r.selectNodeContents(sigEl);
           const s = window.getSelection();
           s.removeAllRanges();
           s.addRange(r);
-          toast.textContent = "Assinatura selecionada. Copie (Ctrl/Cmd + C) e cole no Gmail.";
-          toast.style.display = "block";
+          showToast(toastEl, "Assinatura selecionada. Copie (Ctrl/Cmd + C) e cole no Gmail.");
         };
 
-        card.querySelector(".copy").onclick = async () => {
-          try{
-            if(navigator.clipboard && window.ClipboardItem){
-              await navigator.clipboard.write([
-                new ClipboardItem({
-                  "text/html": new Blob([sig.innerHTML], {type:"text/html"}),
-                  "text/plain": new Blob([sig.innerText], {type:"text/plain"})
-                })
-              ]);
-              toast.textContent = "Assinatura copiada! Cole no Gmail.";
-            }else{
-              throw "fallback";
-            }
-          }catch{
-            const r = document.createRange();
-            r.selectNodeContents(sig);
-            const s = window.getSelection();
-            s.removeAllRanges();
-            s.addRange(r);
-            document.execCommand("copy");
-            s.removeAllRanges();
-            toast.textContent = "Assinatura copiada (modo compatibilidade).";
-          }
-          toast.style.display = "block";
+        card.querySelector(".copy").onclick = ()=>{
+          copyRichHTML(sigEl, toastEl);
         };
       });
     }
 
-    build();
+    // ==== FORM ====
+    const fName = document.getElementById("fName");
+    const fTitle = document.getElementById("fTitle");
+    const fPhone = document.getElementById("fPhone");
+    const fEmail = document.getElementById("fEmail");
+
+    document.getElementById("addBtn").addEventListener("click", ()=>{
+      const name = (fName.value || "").trim();
+      const title = (fTitle.value || "").trim();
+      const phone = (fPhone.value || "").trim();
+      const email = (fEmail.value || "").trim();
+
+      if(!name || !title || !phone || !email){
+        alert("Preencha Nome, Cargo, Telefone e E-mail.");
+        return;
+      }
+
+      const tel = phoneToTel(phone);
+
+      // adiciona no topo (mais novo em cima)
+      people.unshift({ name, title, email, phone, tel });
+      render();
+
+      // limpa
+      fName.value = "";
+      fTitle.value = "";
+      fPhone.value = "";
+      fEmail.value = "";
+      fName.focus();
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", ()=>{
+      fName.value = "";
+      fTitle.value = "";
+      fPhone.value = "";
+      fEmail.value = "";
+      fName.focus();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", ()=>{
+      if(confirm("Restaurar a lista padrão e remover assinaturas adicionadas?")){
+        people = [...defaultPeople];
+        render();
+      }
+    });
+
+    // Enter para adicionar
+    [fName, fTitle, fPhone, fEmail].forEach(inp=>{
+      inp.addEventListener("keydown", (e)=>{
+        if(e.key === "Enter"){
+          document.getElementById("addBtn").click();
+        }
+      });
+    });
+
+    // Inicial
+    render();
   </script>
 </body>
-</html>
-    
-  </body>
-  
 </html>
